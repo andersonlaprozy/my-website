@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Anderson Voyage – Contact</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+  <style>
+    :root{{--ocean:#0a7ea4;--ocean-dark:#065f7c;--ocean-pale:#e8f4f8;--sand:#f7f4ef;--ink:#1a2332;--mist:#6b7d8e;--white:#ffffff;}}
+    *{{margin:0;padding:0;box-sizing:border-box;}}
+    body{{font-family:'DM Sans',sans-serif;background:var(--sand);color:var(--ink);}}
+    header{{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:1.2rem 2.5rem;background:rgba(247,244,239,0.92);backdrop-filter:blur(12px);border-bottom:1px solid rgba(10,126,164,0.12);}}
+    .logo{{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:600;color:var(--ocean-dark);}}
+    .logo span{{color:var(--ocean);}}
+    nav ul{{list-style:none;display:flex;gap:2rem;}}
+    nav a{{font-size:0.85rem;font-weight:500;color:var(--mist);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s;position:relative;}}
+    nav a::after{{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1.5px;background:var(--ocean);transition:width 0.3s ease;}}
+    nav a:hover,nav a.active{{color:var(--ocean);}}
+    nav a:hover::after,nav a.active::after{{width:100%;}}
+    main{{padding-top:80px;min-height:100vh;display:grid;grid-template-columns:1fr 1fr;max-width:1100px;margin:0 auto;}}
+    .contact-intro{{padding:4rem 3rem 4rem 2.5rem;display:flex;flex-direction:column;justify-content:center;}}
+    .label{{font-size:0.75rem;font-weight:500;letter-spacing:0.2em;text-transform:uppercase;color:var(--ocean);margin-bottom:0.8rem;}}
+    .contact-intro h1{{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:300;line-height:1.2;margin-bottom:1.2rem;}}
+    .contact-intro>p{{font-size:0.95rem;color:var(--mist);line-height:1.8;margin-bottom:2rem;}}
+    .info-item{{display:flex;align-items:center;gap:0.8rem;margin-bottom:0.8rem;font-size:0.9rem;color:var(--mist);}}
+    .info-icone{{width:36px;height:36px;border-radius:10px;background:var(--ocean-pale);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}}
+    .separateur{{width:1px;background:rgba(10,126,164,0.1);margin:4rem 0;}}
+    .contact-form{{padding:4rem 2.5rem 4rem 3rem;display:flex;flex-direction:column;justify-content:center;}}
+    .champ{{margin-bottom:1.2rem;}}
+    .champ label{{display:block;font-size:0.78rem;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:var(--mist);margin-bottom:0.5rem;}}
+    .champ input,.champ textarea{{width:100%;padding:0.85rem 1rem;border:1.5px solid rgba(10,126,164,0.2);border-radius:10px;font-size:0.95rem;font-family:'DM Sans',sans-serif;background:var(--white);color:var(--ink);transition:border-color 0.2s,box-shadow 0.2s;outline:none;}}
+    .champ input:focus,.champ textarea:focus{{border-color:var(--ocean);box-shadow:0 0 0 3px rgba(10,126,164,0.1);}}
+    .champ textarea{{resize:vertical;min-height:120px;}}
+
+```
+/* États du bouton */
+.btn-submit{{width:100%;padding:1rem;background:var(--ocean);color:white;border:none;border-radius:10px;font-size:0.95rem;font-weight:500;font-family:'DM Sans',sans-serif;cursor:pointer;letter-spacing:0.04em;transition:background 0.2s,transform 0.2s,box-shadow 0.2s;box-shadow:0 4px 20px rgba(10,126,164,0.25);margin-top:0.5rem;}}
+.btn-submit:hover:not(:disabled){{background:var(--ocean-dark);transform:translateY(-1px);box-shadow:0 8px 25px rgba(10,126,164,0.3);}}
+.btn-submit:disabled{{opacity:0.6;cursor:not-allowed;}}
+
+/* Confirmation */
+.msg-confirmation{{display:none;margin-top:1rem;padding:1rem 1.2rem;background:#eaffea;border-left:4px solid #2d7a2d;border-radius:10px;color:#1a5c1a;font-size:0.9rem;line-height:1.5;}}
+.msg-confirmation.visible{{display:block;animation:fadeUp 0.4s ease;}}
+.msg-erreur{{display:none;margin-top:1rem;padding:1rem 1.2rem;background:#fff0f0;border-left:4px solid #c0392b;border-radius:10px;color:#7b1c1c;font-size:0.9rem;}}
+.msg-erreur.visible{{display:block;}}
+
+/* Scroll to top */
+#scroll-top{{position:fixed;bottom:2rem;right:2rem;z-index:300;width:44px;height:44px;border-radius:50%;background:var(--ocean);color:white;border:none;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(10,126,164,0.4);transition:opacity 0.3s,transform 0.3s;opacity:0;transform:translateY(10px);pointer-events:none;}}
+#scroll-top.visible{{opacity:1;transform:translateY(0);pointer-events:auto;}}
+#scroll-top:hover{{background:var(--ocean-dark);transform:translateY(-3px);}}
+
+footer{{background:var(--ink);color:rgba(255,255,255,0.5);text-align:center;padding:2rem;font-size:0.8rem;letter-spacing:0.05em;}}
+footer strong{{color:var(--ocean);font-weight:400;}}
+@keyframes fadeUp{{from{{opacity:0;transform:translateY(10px)}}to{{opacity:1;transform:translateY(0)}}}}
+@media(max-width:700px){{
+  header{{padding:1rem 1.2rem;}}nav ul{{gap:1.2rem;}}
+  main{{grid-template-columns:1fr;}}
+  .separateur{{display:none;}}
+  .contact-intro{{padding:3rem 1.2rem 1rem;}}
+  .contact-form{{padding:1rem 1.2rem 3rem;}}
+}}
+```
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">🌍 <span>Anderson</span> Voyage</div>
+    <nav><ul>
+      <li><a href="index.html">Accueil</a></li>
+      <li><a href="galerie.html">Galerie</a></li>
+      <li><a href="a-propos.html">À propos</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul></nav>
+  </header>
+
+  <main>
+    <div class="contact-intro">
+      <p class="label">Écrivez-moi</p>
+      <h1>Parlons de vos projets de voyage</h1>
+      <p>Une question, une collaboration, ou simplement envie d'échanger sur une destination ? Je serai ravi de vous lire.</p>
+      <div class="info-item"><div class="info-icone">📞</div><span>+261 38 73 825 97</span></div>
+      <div class="info-item"><div class="info-icone">✈️</div><span>Disponible pour collaborations</span></div>
+      <div class="info-item"><div class="info-icone">📷</div><span>Photographie &amp; reportages voyage</span></div>
+      <div class="info-item"><div class="info-icone">🌍</div><span>Conseils et itinéraires personnalisés</span></div>
+    </div>
+
+```
+<div class="separateur"></div>
+
+<div class="contact-form">
+  <!--
+    FORMSPREE — Pour recevoir les messages sur ton email :
+    1. Va sur https://formspree.io et crée un compte gratuit
+    2. Crée un nouveau formulaire → copie ton ID (ex: xpwzabcd)
+    3. Remplace "TON_ID_FORMSPREE" ci-dessous par cet ID
+    4. C'est tout ! Tu recevras les messages directement sur ton email
+  -->
+  <form id="formulaire-contact" action="https://formspree.io/f/TON_ID_FORMSPREE" method="POST" novalidate>
+    <div class="champ">
+      <label for="nom">Nom complet</label>
+      <input type="text" id="nom" name="nom" placeholder="Jean Dupont" required/>
+    </div>
+    <div class="champ">
+      <label for="email">Adresse email</label>
+      <input type="email" id="email" name="email" placeholder="jean@exemple.com" required/>
+    </div>
+    <div class="champ">
+      <label for="sujet">Sujet</label>
+      <input type="text" id="sujet" name="sujet" placeholder="Collaboration, question..."/>
+    </div>
+    <div class="champ">
+      <label for="message">Message</label>
+      <textarea id="message" name="message" placeholder="Votre message..." required></textarea>
+    </div>
+    <button type="submit" class="btn-submit" id="btn-envoyer">Envoyer le message ✉️</button>
+    <div class="msg-confirmation" id="msg-ok">
+      ✅ Merci ! Votre message a bien été envoyé. Je vous répondrai dans les plus brefs délais.
+    </div>
+    <div class="msg-erreur" id="msg-err">
+      ❌ Une erreur s'est produite. Merci de réessayer ou de me contacter par téléphone.
+    </div>
+  </form>
+</div>
+```
+
+  </main>
+
+<button id="scroll-top" aria-label="Retour en haut">↑</button>
+
+  <footer><p>&copy; 2026 <strong>Anderson Voyage</strong> — Tous droits réservés</p></footer>
+
+  <script>
+    // ══════════════════════════════════════════════
+    // FORMULAIRE DE CONTACT — envoi réel via Formspree
+    // ══════════════════════════════════════════════
+    const form    = document.getElementById('formulaire-contact');
+    const btnEnv  = document.getElementById('btn-envoyer');
+    const msgOk   = document.getElementById('msg-ok');
+    const msgErr  = document.getElementById('msg-err');
+
+    form.addEventListener('submit', async function(e) {
+      e.preventDefault();
+
+      // Validation simple
+      const nom     = document.getElementById('nom').value.trim();
+      const email   = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!nom || !email || !message) {
+        alert('Merci de remplir les champs obligatoires (nom, email, message).');
+        return;
+      }
+
+      // État chargement
+      btnEnv.disabled = true;
+      btnEnv.textContent = 'Envoi en cours…';
+      msgOk.classList.remove('visible');
+      msgErr.classList.remove('visible');
+
+      try {
+        // Envoi à Formspree
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: new FormData(form),
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          // Succès
+          msgOk.classList.add('visible');
+          form.reset();
+        } else {
+          // Erreur serveur
+          msgErr.classList.add('visible');
+        }
+      } catch (err) {
+        // Erreur réseau
+        msgErr.classList.add('visible');
+      } finally {
+        btnEnv.disabled = false;
+        btnEnv.textContent = 'Envoyer le message ✉️';
+      }
+    });
+
+    // ══════════════════════════════════════════════
+    // SCROLL TO TOP
+    // ══════════════════════════════════════════════
+    const scrollBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', function() {
+      scrollBtn.classList.toggle('visible', window.scrollY > 400);
+    });
+    scrollBtn.addEventListener('click', function() {
+      window.scrollTo({top:0, behavior:'smooth'});
+    });
+  </script>
+
+</body>
+</html>
